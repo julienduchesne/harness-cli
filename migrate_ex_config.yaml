@@ -39,3 +39,6 @@ mappings:
   - artifactType: NPM
     sourceRegistry: testing-npm-remote
     destinationRegistry: npm
+  - artifactType: GO
+    sourceRegistry: src
+    destinationRegistry: dst

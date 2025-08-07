@@ -5,6 +5,12 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
+	"os"
+	"strings"
+	"time"
+	"unicode/utf8"
+
 	"github.com/google/go-containerregistry/pkg/name"
 	v1 "github.com/google/go-containerregistry/pkg/v1"
 	"github.com/google/go-containerregistry/pkg/v1/empty"
@@ -13,11 +19,6 @@ import (
 	"github.com/google/go-containerregistry/pkg/v1/static"
 	"helm.sh/helm/v3/pkg/chart"
 	"helm.sh/helm/v3/pkg/chart/loader"
-	"io"
-	"os"
-	"strings"
-	"time"
-	"unicode/utf8"
 
 	"github.com/google/go-containerregistry/pkg/crane"
 	"github.com/google/uuid"
@@ -146,7 +147,7 @@ func (r *Package) Migrate(ctx context.Context) error {
 		// TODO: Replace by providing function to this migration job instead of complete implementation here.
 		r.migrateLegacyHelm(ctx)
 	} else {
-		versions, err := r.srcAdapter.GetVersions(r.srcRegistry, r.pkg.Name, r.artifactType)
+		versions, err := r.srcAdapter.GetVersions(r.pkg, r.node, r.srcRegistry, r.pkg.Name, r.artifactType)
 		if err != nil {
 			logger.Error().Msg("Failed to get versions")
 			return fmt.Errorf("get versions failed: %w", err)
